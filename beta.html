@@ -1,0 +1,364 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Convite Beta HILLOI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Direcao: producao Stripe (onda de gradiente de marca, secoes editoriais
+     reveladas na rolagem) + energia de pagina de vendas (promessa forte na
+     abertura, beneficios em destaque, prova social, CTA repetido) — sem
+     urgencia falsa: a exclusividade aqui e real (so 10 pessoas de verdade). */
+  :root {
+    --bg: #F7F8FC;
+    --surface: #FFFFFF;
+    --surface-muted: #F0F1F8;
+    --text-primary: #1C1B29;
+    --text-secondary: #6B6B7B;
+    --text-muted: #9C9CAE;
+    --text-inverse: #FFFFFF;
+    --text-inverse-secondary: rgba(255,255,255,0.86);
+    --border: #E7E7F2;
+    --action: #6C5CE7;
+    --trust: #5B8DEF;
+    --grad-start: #6C5CE7;
+    --grad-mid: #8C7BF5;
+    --grad-end: #5B8DEF;
+    --action-surface: #EFEBFF;
+    --success: #33C481;
+    --success-tint: #E6F7EF;
+    --success-text: #1C8259;
+    --shadow-card: 0 10px 28px rgba(45,41,86,0.08);
+    --shadow-lift: 0 20px 48px rgba(45,41,86,0.14);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121018; --surface: #1C1926; --surface-muted: #221F2E;
+      --text-primary: #F3F2F8; --text-secondary: #B7B3C6; --text-muted: #8B869C;
+      --border: #332E42; --action: #9C8CFF; --trust: #7FA3F7;
+      --grad-start: #6C5CE7; --grad-mid: #7A68E8; --grad-end: #4E6FD1;
+      --action-surface: #2A2440; --success: #3FD69B; --success-tint: #1B3A2E; --success-text: #7CE7B8;
+      --shadow-card: 0 10px 28px rgba(0,0,0,0.35); --shadow-lift: 0 20px 48px rgba(0,0,0,0.45);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121018; --surface: #1C1926; --surface-muted: #221F2E;
+    --text-primary: #F3F2F8; --text-secondary: #B7B3C6; --text-muted: #8B869C;
+    --border: #332E42; --action: #9C8CFF; --trust: #7FA3F7;
+    --grad-start: #6C5CE7; --grad-mid: #7A68E8; --grad-end: #4E6FD1;
+    --action-surface: #2A2440; --success: #3FD69B; --success-tint: #1B3A2E; --success-text: #7CE7B8;
+    --shadow-card: 0 10px 28px rgba(0,0,0,0.35); --shadow-lift: 0 20px 48px rgba(0,0,0,0.45);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: "Inter", -apple-system, sans-serif;
+    line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: "Manrope", "Inter", sans-serif; text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  ::selection { background: var(--action-surface); color: var(--action); }
+
+  /* ---------- HERO (onda de gradiente, estilo Stripe) ---------- */
+  .hero {
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 3.2rem);
+    padding-bottom: 5.5rem;
+    margin-left: max(-16px, calc(-1 * env(safe-area-inset-left, 0px) - 16px));
+    margin-right: max(-16px, calc(-1 * env(safe-area-inset-right, 0px) - 16px));
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--grad-start) 0%, var(--grad-mid) 48%, var(--grad-end) 100%);
+    display: flex;
+    justify-content: center;
+  }
+  .wave-layer { position: absolute; inset: 0; z-index: 1; opacity: .9; }
+  .wave-layer svg { position: absolute; bottom: -2px; left: 0; width: 200%; height: auto; animation: wave-drift 22s linear infinite; }
+  @keyframes wave-drift { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .wave-layer svg { animation: none; } }
+
+  .hero-inner {
+    width: 100%;
+    max-width: 580px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+  }
+  .badge {
+    display: inline-flex; align-self: flex-start; align-items: center; gap: .5rem;
+    padding: .45rem .9rem; border-radius: 999px;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
+    color: var(--text-inverse); font-size: .72rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .hero h1 { font-size: clamp(2rem, 7.5vw, 2.9rem); font-weight: 800; color: var(--text-inverse); letter-spacing: -0.01em; }
+  .hero .lede { font-size: 1.08rem; color: var(--text-inverse-secondary); max-width: 46ch; }
+  .hero .count-row { display: flex; align-items: center; gap: .7rem; margin-top: .3rem; }
+  .avatar-stack { display: flex; }
+  .avatar-stack span {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255,255,255,.22); border: 2px solid rgba(255,255,255,.55);
+    margin-left: -10px; display: flex; align-items: center; justify-content: center;
+  }
+  .avatar-stack span:first-child { margin-left: 0; }
+  .avatar-stack svg { width: 13px; height: 13px; stroke: var(--text-inverse); }
+  .count-row small { font-size: .82rem; color: var(--text-inverse-secondary); font-weight: 500; }
+  .hero .signoff { font-size: .85rem; color: var(--text-inverse-secondary); padding-top: .4rem; }
+
+  /* ---------- CORPO ---------- */
+  main { display: flex; justify-content: center; }
+  .col { width: 100%; max-width: 580px; padding: 0 0 3rem; display: flex; flex-direction: column; gap: 3.2rem; }
+  .col > section:first-of-type { margin-top: -2.6rem; position: relative; z-index: 3; }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  .eyebrow {
+    display: flex; align-items: center; gap: .6rem;
+    font-size: .74rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--action);
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--action); flex-shrink: 0; }
+
+  .proof-card {
+    background: var(--surface); border-radius: 22px; box-shadow: var(--shadow-lift);
+    padding: 1.6rem 1.5rem; display: flex; flex-direction: column; gap: 1.1rem;
+  }
+  .proof-card h2 { font-size: 1.25rem; font-weight: 800; }
+  .proof-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: .5rem; }
+  .proof-stats div { text-align: center; }
+  .proof-stats b { display: block; font-family: "Manrope"; font-size: 1.5rem; font-weight: 800; color: var(--action); font-variant-numeric: tabular-nums; }
+  .proof-stats span { font-size: .72rem; color: var(--text-muted); }
+
+  h2.section-title { font-size: clamp(1.4rem, 5vw, 1.7rem); font-weight: 800; margin-top: .5rem; }
+  .section-sub { font-size: .95rem; color: var(--text-secondary); margin-top: .5rem; max-width: 52ch; }
+
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.3rem; }
+  @media (max-width: 460px) { .role-grid { grid-template-columns: 1fr; } }
+  .role-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 1.2rem 1.1rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0;
+  }
+  .role-card .icon-circle { width: 38px; height: 38px; }
+  .role-card .tag { font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--trust); }
+  .role-card h3 { font-size: 1.05rem; font-weight: 700; }
+  .role-card p { font-size: .88rem; color: var(--text-secondary); }
+
+  .icon-circle {
+    border-radius: 50%; background: var(--action-surface);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .icon-circle svg { width: 19px; height: 19px; stroke: var(--action); }
+
+  .pairing-note {
+    display: flex; gap: .9rem; align-items: flex-start;
+    background: var(--surface-muted); border-radius: 18px; padding: 1.1rem 1.2rem; margin-top: 1rem;
+  }
+  .pairing-note p { font-size: .9rem; color: var(--text-secondary); }
+  .pairing-note strong { color: var(--text-primary); }
+
+  .reassure { background: var(--success-tint); border-radius: 22px; padding: 1.6rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; margin-top: 1.3rem; }
+  .reassure .head { display: flex; align-items: center; gap: .8rem; }
+  .reassure .head h3 { font-size: 1.12rem; color: var(--success-text); }
+  .reassure ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .reassure li { display: flex; gap: .65rem; font-size: .92rem; color: var(--text-primary); align-items: flex-start; }
+  .reassure li svg { width: 17px; height: 17px; stroke: var(--success-text); flex-shrink: 0; margin-top: .15rem; }
+  .reassure .no-line { font-size: .83rem; color: var(--text-secondary); padding-top: .3rem; border-top: 1px solid rgba(0,0,0,0.07); }
+
+  .checklist { display: flex; flex-direction: column; gap: .7rem; margin-top: 1.3rem; }
+  .check-item { display: flex; gap: .85rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: .9rem 1.05rem; }
+  .check-item .num { width: 26px; height: 26px; border-radius: 50%; background: var(--action-surface); color: var(--action); font-size: .78rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: "Manrope"; }
+  .check-item p { font-size: .92rem; }
+  .check-item .sub { font-size: .81rem; color: var(--text-muted); margin-top: .2rem; }
+
+  .quote-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.4rem 1.4rem; margin-top: 1.3rem; position: relative; }
+  .quote-card .mark { font-family: "Manrope"; font-size: 2.6rem; font-weight: 800; color: var(--action-surface); line-height: 1; position: absolute; top: .6rem; left: 1.1rem; }
+  .quote-card p.quote { font-size: 1rem; font-style: italic; color: var(--text-primary); position: relative; z-index: 1; padding-left: .2rem; }
+  .quote-card .attr { margin-top: .9rem; font-size: .83rem; color: var(--text-secondary); font-weight: 600; }
+
+  .cta { background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); border-radius: 24px; padding: 1.8rem 1.5rem; display: flex; flex-direction: column; gap: 1.1rem; color: var(--text-inverse); box-shadow: var(--shadow-lift); }
+  .cta h2 { font-size: 1.3rem; color: var(--text-inverse); }
+  .cta p { font-size: .92rem; color: var(--text-inverse-secondary); }
+  .cta-row { display: flex; gap: .7rem; align-items: center; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); border-radius: 14px; padding: .85rem 1.05rem; flex-wrap: wrap; }
+  .cta-row .num-text { font-family: "Manrope"; font-weight: 700; letter-spacing: .02em; font-size: 1.05rem; flex: 1; min-width: 0; }
+  .copy-btn { border: none; background: var(--text-inverse); color: var(--action); font-weight: 700; font-size: .82rem; padding: .55rem .95rem; border-radius: 999px; cursor: pointer; flex-shrink: 0; }
+  .copy-btn:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--text-inverse); outline-offset: 2px; }
+  .copy-hint { font-size: .78rem; color: var(--text-inverse-secondary); min-height: 1em; }
+
+  footer { text-align: center; padding: 0 0 2.6rem; }
+  footer p { font-size: .78rem; color: var(--text-muted); }
+</style>
+
+<div class="hero">
+  <div class="wave-layer">
+    <svg viewBox="0 0 2400 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,160 C300,260 600,60 900,140 C1200,220 1500,40 1800,120 C2100,200 2250,120 2400,160 L2400,300 L0,300 Z" fill="rgba(255,255,255,0.07)"></path>
+      <path d="M2400,160 C2700,260 3000,60 3300,140 C3600,220 3900,40 4200,120 C4500,200 4650,120 4800,160 L4800,300 L2400,300 Z" fill="rgba(255,255,255,0.07)"></path>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>
+      Acesso por convite · 10 vagas
+    </span>
+    <h1>Você foi chamado pra ajudar a construir o HILLOI</h1>
+    <p class="lede">Antes de abrir pra qualquer pessoa, a gente escolheu só 10 pessoas de confiança pra testar o app de verdade — e moldar o que ele vira dali pra frente.</p>
+    <div class="count-row">
+      <div class="avatar-stack">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0112 0v1"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0112 0v1"/></svg></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0112 0v1"/></svg></span>
+      </div>
+      <small>Grupo fechado — sem lista de espera, sem inscrição</small>
+    </div>
+    <p class="signoff">— Fabrício, fundador do HILLOI</p>
+  </div>
+</div>
+
+<main>
+  <div class="col">
+
+    <section class="reveal">
+      <div class="proof-card">
+        <h2>O que é o HILLOI, em uma frase</h2>
+        <p style="font-size:.95rem; color:var(--text-secondary);">Um jeito de aprender a falar um idioma falando de verdade — conectando quem quer praticar com quem compartilha aquele idioma e cultura. Sem aula, sem correção formal, só conversa real.</p>
+        <div class="proof-stats">
+          <div><b>2</b><span>papéis pra testar</span></div>
+          <div><b>10</b><span>pessoas no grupo</span></div>
+          <div><b>1ª</b><span>leva de sempre</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="eyebrow"><span class="dot"></span>Por que só 10 pessoas</div>
+      <h2 class="section-title">Exclusividade de verdade, não só discurso</h2>
+      <p class="section-sub">Não é uma campanha de marketing — é mesmo um grupo pequeno. Isso significa que o que você encontrar muda o produto antes de mais ninguém usar, e que a sua opinião pesa de verdade nas próximas decisões.</p>
+    </section>
+
+    <section class="reveal">
+      <div class="eyebrow"><span class="dot"></span>Como funciona o teste</div>
+      <h2 class="section-title">Você testa os dois lados</h2>
+      <p class="section-sub">No HILLOI, a mesma pessoa pode ser anfitriã e praticante. Pra testar direito, você vai passar pelos dois papéis:</p>
+      <div class="role-grid">
+        <div class="role-card">
+          <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+          <span class="tag">Papel 1</span>
+          <h3>Anfitrião</h3>
+          <p>Compartilha seu idioma/cultura. Recebe convites pra conversar e pode ativar recebimentos pra ganhar por isso.</p>
+        </div>
+        <div class="role-card">
+          <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+          <span class="tag">Papel 2</span>
+          <h3>Praticante</h3>
+          <p>Procura alguém pra conversar e praticar um idioma. Manda o convite e inicia a sessão.</p>
+        </div>
+      </div>
+      <div class="pairing-note">
+        <div class="icon-circle" style="width:34px; height:34px;"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px; height:17px;"><path d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-9.13a4 4 0 110 8 4 4 0 010-8zm6 2a4 4 0 010 4"/></svg></div>
+        <p>Pra vocês se encontrarem no app, cada dupla combina <strong>um mesmo idioma</strong> entre si (vale qualquer um, mesmo sem fluência — essa rodada é sobre testar o funcionamento, não aprender de verdade). Fabrício te conta por WhatsApp quem é sua dupla, qual idioma e o melhor horário.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="eyebrow"><span class="dot"></span>Transparência total</div>
+      <h2 class="section-title">Sobre ativar recebimentos</h2>
+      <div class="reassure">
+        <div class="head">
+          <div class="icon-circle" style="background:rgba(255,255,255,.5); width:40px; height:40px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--success-text); width:20px; height:20px;"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <h3>Isso é real — e está tudo bem assim</h3>
+        </div>
+        <p style="font-size:.9rem; color:var(--text-primary);">Se você testar como anfitrião e for até "Ativar recebimentos", vai cair direto no cadastro oficial da <strong>Stripe</strong> — não é simulação. Ela vai pedir:</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Seu nome, data de nascimento e endereço</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>A conta bancária pra onde você receberia o dinheiro</span></li>
+        </ul>
+        <p class="no-line">O que <strong>nunca</strong> é pedido: número de cartão, CVV, senha de banco ou qualquer dado sigiloso de pagamento. É o mesmo cadastro que um anfitrião de verdade faria — só estamos testando antes de abrir pra todo mundo.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="eyebrow"><span class="dot"></span>O que testar nesta rodada</div>
+      <h2 class="section-title">Seu roteiro, passo a passo</h2>
+      <div class="checklist">
+        <div class="check-item"><span class="num">1</span><div><p>Criar sua conta e preencher o perfil</p></div></div>
+        <div class="check-item"><span class="num">2</span><div><p>Como anfitrião: ativar disponibilidade e receber um convite</p><p class="sub">Confira se a notificação/ligação chega certinho</p></div></div>
+        <div class="check-item"><span class="num">3</span><div><p>Como praticante: procurar um anfitrião e mandar um convite</p></div></div>
+        <div class="check-item"><span class="num">4</span><div><p>Fazer uma sessão rápida com sua dupla</p><p class="sub">Não precisa ser conversa real — só confirmar que o áudio conecta</p></div></div>
+        <div class="check-item"><span class="num">5</span><div><p>Dar a avaliação ao final da sessão</p></div></div>
+        <div class="check-item"><span class="num">6</span><div><p>Se quiser ir até o fim: ativar recebimentos como anfitrião</p></div></div>
+      </div>
+      <div class="quote-card">
+        <span class="mark">&ldquo;</span>
+        <p class="quote">O que vocês acharem agora vira o produto que todo mundo vai usar depois. Não tem resposta errada — só coisa pra gente aprender junto.</p>
+        <p class="attr">— Fabrício, fundador do HILLOI</p>
+      </div>
+    </section>
+
+    <section class="reveal cta">
+      <h2>Alguma dúvida ou travou em algo?</h2>
+      <p>Me chama direto no WhatsApp — print de qualquer erro ajuda muito.</p>
+      <div class="cta-row">
+        <span class="num-text" id="wa-number">+55 41 99948-0198</span>
+        <button class="copy-btn" id="copy-wa">Copiar número</button>
+      </div>
+      <p class="copy-hint" id="copy-hint" aria-live="polite"></p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <p>HILLOI — fase de testes fechada. Obrigado por fazer parte disso.</p>
+</footer>
+
+<script>
+  (function () {
+    try {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.15 });
+      items.forEach(function (el) { io.observe(el); });
+    } catch (e) {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    }
+  })();
+
+  (function () {
+    var btn = document.getElementById('copy-wa');
+    var hint = document.getElementById('copy-hint');
+    var num = document.getElementById('wa-number');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var text = num.textContent.trim();
+      function fallback() {
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(num);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          hint.textContent = 'Selecionado — copie com Ctrl/Cmd+C';
+        } catch (e) { hint.textContent = text; }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { hint.textContent = 'Copiado!'; }).catch(fallback);
+      } else { fallback(); }
+    });
+  })();
+</script>
