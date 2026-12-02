@@ -187,9 +187,11 @@
   .check-item p { font-size: .92rem; }
   .check-item .sub { font-size: .81rem; color: var(--text-muted); margin-top: .2rem; }
 
-  .quote-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.4rem 1.4rem; margin-top: 1.3rem; position: relative; }
+  .quote-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.4rem 1.4rem; margin-top: 1.3rem; position: relative; display: flex; gap: 1.1rem; align-items: flex-start; }
   .quote-card .mark { font-family: "Manrope"; font-size: 2.6rem; font-weight: 800; color: var(--action-surface); line-height: 1; position: absolute; top: .6rem; left: 1.1rem; }
-  .quote-card p.quote { font-size: 1rem; font-style: italic; color: var(--text-primary); position: relative; z-index: 1; padding-left: .2rem; }
+  .quote-card .quote-photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0; position: relative; z-index: 1; }
+  .quote-card .quote-body { position: relative; z-index: 1; padding-left: .2rem; }
+  .quote-card p.quote { font-size: 1rem; font-style: italic; color: var(--text-primary); }
   .quote-card .attr { margin-top: .9rem; font-size: .83rem; color: var(--text-secondary); font-weight: 600; }
 
   .cta { background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); border-radius: 24px; padding: 1.8rem 1.5rem; display: flex; flex-direction: column; gap: 1.1rem; color: var(--text-inverse); box-shadow: var(--shadow-lift); }
@@ -326,8 +328,11 @@
       </div>
       <div class="quote-card">
         <span class="mark">&ldquo;</span>
-        <p class="quote">O que vocês acharem agora vira o produto que todo mundo vai usar depois. Não tem resposta errada — só coisa pra gente aprender junto.</p>
-        <p class="attr">— Fabrício, fundador do HILLOI</p>
+        <img class="quote-photo" src="./assets/fundador.jpg" alt="Fabrício, fundador do HILLOI">
+        <div class="quote-body">
+          <p class="quote">O que vocês acharem agora vira o produto que todo mundo vai usar depois. Não tem resposta errada — só coisa pra gente aprender junto.</p>
+          <p class="attr">— Fabrício, fundador do HILLOI</p>
+        </div>
       </div>
     </section>
 

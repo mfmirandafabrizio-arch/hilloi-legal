@@ -150,6 +150,12 @@
   .stage-card p { color: var(--text-inverse-secondary); font-size: .94rem; }
   .stage-card .btn-primary-inverse { align-self: flex-start; margin-top: .3rem; }
 
+  .screens-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.4rem; }
+  @media (max-width: 520px) { .screens-grid { grid-template-columns: 1fr; } }
+  .screens-grid figure { margin: 0; display: flex; flex-direction: column; gap: .7rem; }
+  .screens-grid img { width: 100%; height: auto; border-radius: 18px; box-shadow: var(--shadow-lift); display: block; }
+  .screens-grid figcaption { font-size: .82rem; color: var(--text-secondary); text-align: center; }
+
   footer { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 2rem 0 2.6rem; border-top: 1px solid var(--border); }
   .foot-brand { display: flex; align-items: center; gap: .5rem; font-family: "Manrope"; font-weight: 800; color: var(--text-primary); }
   .foot-brand .mark { width: 20px; height: 20px; border-radius: 7px; background: linear-gradient(135deg, var(--grad-start), var(--grad-end)); }
@@ -240,6 +246,22 @@
           <h3>Quer compartilhar</h3>
           <p>Compartilha seu idioma e cultura, recebe convites pra conversar e pode ativar recebimentos pra ganhar com isso.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="produto">
+      <div class="eyebrow"><span class="dot"></span>Sem enfeite, é o app de verdade</div>
+      <h2 class="section-title">Telas reais, direto do HILLOI</h2>
+      <p class="section-sub">Nada de maquete — é exatamente isso que você encontra quando abre o app.</p>
+      <div class="screens-grid">
+        <figure>
+          <img src="./assets/tela-praticar.jpg" alt="Tela real do HILLOI: escolha de tema e objetivo da conversa" loading="lazy">
+          <figcaption>Escolhendo o tipo de conversa, como praticante</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/tela-anfitriao.jpg" alt="Tela real do HILLOI: espaço do anfitrião com ganhos e recebimentos" loading="lazy">
+          <figcaption>Espaço do anfitrião: disponibilidade, ganhos e recebimentos</figcaption>
+        </figure>
       </div>
     </section>
 
