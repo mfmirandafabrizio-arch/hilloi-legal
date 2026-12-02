@@ -150,7 +150,7 @@
   .stage-card p { color: var(--text-inverse-secondary); font-size: .94rem; }
   .stage-card .btn-primary-inverse { align-self: flex-start; margin-top: .3rem; }
 
-  .screens-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.4rem; }
+  .screens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 1.4rem; }
   @media (max-width: 520px) { .screens-grid { grid-template-columns: 1fr; } }
   .screens-grid figure { margin: 0; display: flex; flex-direction: column; gap: .7rem; }
   .screens-grid img { width: 100%; height: auto; border-radius: 18px; box-shadow: var(--shadow-lift); display: block; }
@@ -261,6 +261,10 @@
         <figure>
           <img src="./assets/tela-anfitriao.jpg" alt="Tela real do HILLOI: espaço do anfitrião com ganhos e recebimentos" loading="lazy">
           <figcaption>Espaço do anfitrião: disponibilidade, ganhos e recebimentos</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/tela-perfil-anfitriao.jpg" alt="Tela real do HILLOI: perfil de uma anfitriã aprovada" loading="lazy">
+          <figcaption>Perfil de uma anfitriã real, já aprovada</figcaption>
         </figure>
       </div>
     </section>
